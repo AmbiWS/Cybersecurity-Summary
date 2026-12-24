@@ -17,3 +17,9 @@
 [FAT32] - a file system with a maximum file size of 4 GB minus 1 byte. The reason is similar: the file size is stored in a 32-bit field.
 
 [SHA-256] - a hash function that turns any file into a 256-bit fingerprint. If the hash of a downloaded file matches the one on the official website, the file wasn't damaged or changed on the way. In PowerShell the hash is calculated with Get-FileHash.
+
+##### General
+
+[NAT] - Network Address Translation, a technology that replaces addresses in network packets, so several devices can access the internet through one address. A home router does this for all devices at home. In VMware NAT mode, Windows plays the role of the router for the virtual machine. The virtual machine has access to the internet and the home network, but other devices can't connect to it directly without port forwarding. NAT is not full isolation, so vulnerable apps should run in Host-only mode, where the virtual machine has no internet access.
+
+[Docker] - a platform that runs applications in containers. A container is an isolated process that is packed together with everything the application needs. It is created from an image, which is a read-only template. Unlike a virtual machine, a container doesn't have its own kernel and uses the kernel of the host system, so it starts faster and takes less space, but its isolation is weaker. In a security lab, Docker helps to quickly run vulnerable applications, such as Juice Shop, and to recreate them from scratch after practice.

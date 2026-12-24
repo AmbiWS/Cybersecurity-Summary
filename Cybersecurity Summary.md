@@ -1,0 +1,19 @@
+## Cybersecurity Summary
+
+##### Processor Architecture
+
+[amd64, x86-64, x64] AND [x86] - two related processor architectures. x64 is a 64-bit extension of x86. x86 uses 4-byte (32-bit) registers and x64 uses 8-byte (64-bit) registers. Registers are small cells inside the processor. A 64-bit Windows can run x86 programs, but a 32-bit Windows can't run x64 programs. Also, an x64 process can't load an x86 DLL, and an x86 process can't load an x64 DLL.
+
+[amd64] - the same architecture for both Intel and AMD processors. AMD created it first, so the name stayed.
+
+[arm64] - a separate architecture used in phones, Macs with Apple chips, and Raspberry Pi. It is not compatible with x64, so an arm64 image won't run in VMware on an Intel or AMD computer.
+
+[Memory address] - the number of one byte in memory. A pointer is a variable that stores this number. A pointer takes 4 bytes in an x86 program and 8 bytes in an x64 program.
+
+[4 GB limit] - a 32-bit address has 2^32 = 4,294,967,296 possible values. One address points to one byte, so an x86 program can address no more than 4 GB, even if the computer has more RAM. The limit applies to each process separately. When there are no free addresses left, the system refuses to allocate memory, and the program may crash if it doesn't handle this.
+
+[WOW64] - the Windows layer that runs x86 programs on 64-bit Windows. The programs stay 32-bit inside it. By default an x86 program gets 2 GB of address space. With the LARGEADDRESSAWARE flag in its EXE header, it gets up to 4 GB on 64-bit Windows.
+
+[FAT32] - a file system with a maximum file size of 4 GB minus 1 byte. The reason is similar: the file size is stored in a 32-bit field.
+
+[SHA-256] - a hash function that turns any file into a 256-bit fingerprint. If the hash of a downloaded file matches the one on the official website, the file wasn't damaged or changed on the way. In PowerShell the hash is calculated with Get-FileHash.
